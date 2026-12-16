@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PASSAT B3">
+  <meta name="description" content="Личный цифровой гараж Volkswagen Passat B3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>PASSAT B3 — Digital Garage</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b0f;--panel:#141922;--panel2:#1b2430;--line:#293342;--text:#f2f5f9;--muted:#8d9aaa;--blue:#8dc5ff;--green:#79d6a1;--amber:#e6b45c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));}
+    .wrap{max-width:560px;margin:auto;padding:18px 16px 24px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.brand{display:flex;gap:11px;align-items:center}.mark{width:42px;height:42px;border-radius:13px;background:#202936;display:grid;place-items:center;border:1px solid #354253}.mark svg{width:30px}.eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--muted)}h1{font-size:19px;letter-spacing:1px;margin:2px 0 0}.pill{font-size:11px;color:var(--green);border:1px solid #28513c;background:#10231a;padding:7px 9px;border-radius:20px}
+    .hero{height:180px;border-radius:20px;background:linear-gradient(135deg,#202a36,#0e1219 68%);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:end;padding:17px;margin-bottom:14px}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#3c4d60 0,transparent 48%)}.hero svg{position:absolute;width:88%;right:3%;top:17px;opacity:.9;filter:drop-shadow(0 15px 12px #0008)}.hero-label{position:relative;z-index:1}.hero-label strong{font-size:22px;letter-spacing:1px}.hero-label small{display:block;color:#a9b5c4;margin-top:4px}
+    .section-title{font-size:17px;margin:21px 0 11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.metric-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}.metric strong{display:block;font-size:25px;margin:12px 0 3px}.metric small,.muted{color:var(--muted);font-size:12px}.card{margin-top:10px}.card h3{font-size:14px;margin:0 0 7px}.status{display:inline-block;font-size:11px;padding:6px 8px;border-radius:20px;background:#352a16;color:var(--amber);margin-top:8px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;color:var(--text);font:inherit;min-height:82px}.action b{display:block;margin:7px 0 3px}.action span{font-size:12px;color:var(--muted)}button{cursor:pointer}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#10151deF;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}.tab{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 7px}.tab .ico{font-size:19px}.tab.active{color:var(--blue)}
+    .view{display:none}.view.active{display:block}label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input,select,textarea{width:100%;background:#0d1219;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}textarea{min-height:82px;resize:vertical}.btn{background:#d8e9fa;color:#101923;border:0;border-radius:12px;padding:12px 15px;font-weight:700;width:100%;margin-top:12px}.row{display:flex;gap:9px}.row>*{flex:1}.entry{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:9px}.entry strong{display:block;margin-bottom:5px}.entry small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:12px 2px}.danger{background:#321d20;color:#ffb8b8;border:1px solid #633238;border-radius:10px;padding:10px;font-size:12px;margin-top:12px}.tag{font-size:11px;color:var(--blue)}.parts{display:grid;gap:9px}.part{padding:13px;border:1px solid var(--line);background:var(--panel);border-radius:13px}.part b{display:block;margin-bottom:4px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M8 39 16 25q3-5 10-6l12-2 10-10h23l13 12 8 4 3 16-5 5H13z" fill="none" stroke="#dce5ef" stroke-width="3" stroke-linejoin="round"/><path d="m42 18 8-8h18l10 10H40" fill="none" stroke="#dce5ef" stroke-width="2"/><circle cx="27" cy="43" r="7" fill="#111820" stroke="#dce5ef" stroke-width="3"/><circle cx="77" cy="43" r="7" fill="#111820" stroke="#dce5ef" stroke-width="3"/></svg></div><div><div class="eyebrow">DIGITAL GARAGE</div><h1>PASSAT B3</h1></div></div>
+    <span class="pill">● ЛИЧНЫЙ ГАРАЖ</span>
+  </header>
+  <main>
+    <section id="home" class="view active">
+      <div class="hero">
+        <svg viewBox="0 0 520 190" aria-label="Силуэт седана"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#dce4ec"/><stop offset="1" stop-color="#8494a5"/></linearGradient></defs><path d="M40 123 64 83q9-15 34-19l69-8 54-39h104l65 45 65 15q18 5 23 24l7 29-14 17H51z" fill="#151c25" stroke="url(#g)" stroke-width="4"/><path d="m177 57 49-31h96l49 39H166" fill="#263646" stroke="#aebdca" stroke-width="3"/><path d="M226 27v37m97-37 4 39" stroke="#8494a5" stroke-width="3"/><path d="M51 112h40m340 0h45" stroke="#d8e3ed" stroke-width="5"/><circle cx="132" cy="133" r="24" fill="#090d12" stroke="#bac5d0" stroke-width="5"/><circle cx="132" cy="133" r="9" fill="#788796"/><circle cx="391" cy="133" r="24" fill="#090d12" stroke="#bac5d0" stroke-width="5"/><circle cx="391" cy="133" r="9" fill="#788796"/></svg>
+        <div class="hero-label"><strong>1.8 RP · MONO</strong><small>Volkswagen Passat CL · 1991</small></div>
+      </div>
+      <div class="grid">
+        <div class="metric"><div class="metric-head"><span>Пробег</span><span>↗</span></div><strong id="dashMileage">—</strong><small>км · введи в настройках</small></div>
+        <div class="metric"><div class="metric-head"><span>Топливо</span><span>◉</span></div><strong id="dashFuel">—</strong><small id="dashFuelType">ручной учёт</small></div>
+        <div class="metric"><div class="metric-head"><span>Температура</span><span>℃</span></div><strong>—</strong><small>нет подключённого датчика</small></div>
+        <div class="metric"><div class="metric-head"><span>Напряжение</span><span>ϟ</span></div><strong>—</strong><small>нет подключённого датчика</small></div>
+      </div>
+      <h2 class="section-title">Быстрые действия</h2>
+      <div class="actions">
+        <button class="action" data-go="trips">⛽<b>Топливо и поездки</b><span>Заправки, пробег, расход</span></button>
+        <button class="action" data-go="service">🔧<b>История ремонта</b><span>Работы и стоимость</span></button>
+        <button class="action" data-go="parts">▦<b>Каталог запчастей</b><span>Артикулы и заметки</span></button>
+        <button class="action" data-go="sensors">⌁<b>Диагностика</b><span>Датчики и подключение</span></button>
+      </div>
+      <div class="card"><h3>Подключение автомобиля</h3><div class="muted">Приложение готово к расширению. Реальные показания появятся после подключения совместимого оборудования.</div><span class="status">Оборудование не подключено</span></div>
+    </section>
+    <section id="trips" class="view">
+      <h2 class="section-title">Топливо и поездки</h2>
+      <div class="card">
+        <label>Текущий пробег, км</label><input id="mileage" type="number" inputmode="numeric" placeholder="Например, 250000">
+        <div class="row"><div><label>Остаток, л</label><input id="fuel" type="number" inputmode="decimal" placeholder="40"></div><div><label>Тип топлива</label><select id="fuelType"><option>Бензин</option><option>Газ</option></select></div></div>
+        <button class="btn" id="saveCar">Сохранить показания</button>
+      </div>
+      <h2 class="section-title">Добавить заправку</h2>
+      <div class="card">
+        <div class="row"><div><label>Литры</label><input id="litres" type="number" step="0.1" placeholder="30"></div><div><label>Цена за литр, ₸</label><input id="price" type="number" placeholder="205"></div></div>
+        <label>Топливо</label><select id="fillType"><option>Бензин</option><option>Газ</option></select>
+        <button class="btn" id="addFill">Добавить заправку</button>
+      </div>
+      <h2 class="section-title">История заправок</h2><div id="fills"></div>
+    </section>
+    <section id="service" class="view">
+      <h2 class="section-title">История обслуживания</h2>
+      <div class="card"><label>Что сделано?</label><textarea id="repairText" placeholder="Например: заменена катушка зажигания"></textarea><div class="row"><div><label>Стоимость, ₸</label><input id="repairCost" type="number" placeholder="0"></div><div><label>Пробег, км</label><input id="repairMileage" type="number" placeholder="250000"></div></div><button class="btn" id="addRepair">Сохранить ремонт</button></div>
+      <h2 class="section-title">Записи</h2><div id="repairs"></div>
+    </section>
+    <section id="parts" class="view">
+      <h2 class="section-title">Каталог запчастей</h2>
+      <div class="card"><label>Название детали</label><input id="partName" placeholder="Например, катушка зажигания"><label>Артикул / производитель</label><input id="partCode" placeholder="Номер детали или бренд"><label>Заметка</label><textarea id="partNote" placeholder="Цена, совместимость, где куплена..."></textarea><button class="btn" id="addPart">Добавить деталь</button></div>
+      <h2 class="section-title">Мои запчасти</h2><div id="partsList" class="parts"></div>
+      <div class="card"><h3>Разделы твоего Passat</h3><div class="muted">Двигатель RP · Mono-Jetronic · Зажигание · Сцепление и КПП · Охлаждение · Подвеска · Электрика</div></div>
+    </section>
+    <section id="sensors" class="view">
+      <h2 class="section-title">Диагностика и датчики</h2>
+      <div class="card"><h3>Статус подключения</h3><span class="status">Нет подключённого адаптера</span><p class="muted">Важно: iPhone не поддерживает классический Bluetooth SPP и Web Bluetooth в Safari. Для будущего подключения нужен совместимый BLE/Wi-Fi адаптер и отдельная интеграция. Обычный ELM327 покупать без проверки совместимости с твоей системой впрыска не стоит.</p></div>
+      <div class="card"><h3>Планируемые параметры</h3><p class="muted">• Температура охлаждающей жидкости<br>• Напряжение бортовой сети<br>• Обороты двигателя<br>• Показания дополнительных датчиков<br>• Диагностические данные, если адаптер их поддерживает</p></div>
+      <div class="danger">Пока все поля диагностики информационные. Приложение не считывает реальные данные с автомобиля и не должно использоваться как средство контроля безопасности движения.</div>
+    </section>
+  </main>
+</div>
+<nav class="tabs">
+  <button class="tab active" data-tab="home"><span class="ico">⌂</span>Главная</button>
+  <button class="tab" data-tab="trips"><span class="ico">⛽</span>Поездки</button>
+  <button class="tab" data-tab="service"><span class="ico">🔧</span>Сервис</button>
+  <button class="tab" data-tab="parts"><span class="ico">▦</span>Запчасти</button>
+  <button class="tab" data-tab="sensors"><span class="ico">⌁</span>Датчики</button>
+</nav>
+<script>
+const KEY='passatB3GarageV1';
+let data={mileage:'',fuel:'',fuelType:'Бензин',fills:[],repairs:[],parts:[]};
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('dashMileage').textContent=data.mileage?Number(data.mileage).toLocaleString('ru-RU'):'—';
+ $('dashFuel').textContent=data.fuel?data.fuel+' л':'—';$('dashFuelType').textContent=data.fuelType||'ручной учёт';
+ $('mileage').value=data.mileage;$('fuel').value=data.fuel;$('fuelType').value=data.fuelType||'Бензин';
+ $('fills').innerHTML=data.fills.length?data.fills.map(x=>`<div class="entry"><strong>${safe(x.litres)} л · ${safe(x.type)}</strong><small>${safe(x.cost)} ₸ · ${safe(x.date)}</small></div>`).join(''):'<div class="empty">Заправок пока нет.</div>';
+ $('repairs').innerHTML=data.repairs.length?data.repairs.map(x=>`<div class="entry"><strong>${safe(x.text)}</strong><small>${safe(x.date)} · ${safe(x.mileage||'—')} км · ${safe(x.cost||0)} ₸</small></div>`).join(''):'<div class="empty">История пока пустая.</div>';
+ $('partsList').innerHTML=data.parts.length?data.parts.map(x=>`<div class="part"><b>${safe(x.name)}</b><div class="muted">${safe(x.code)}</div><div class="muted">${safe(x.note)}</div></div>`).join(''):'<div class="empty">Запчасти ещё не добавлены.</div>';
+}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('saveCar').onclick=()=>{data.mileage=$('mileage').value;data.fuel=$('fuel').value;data.fuelType=$('fuelType').value;save();alert('Показания сохранены на этом iPhone')};
+$('addFill').onclick=()=>{if(!$('litres').value){alert('Укажи количество литров');return}data.fills.unshift({litres:$('litres').value,cost:(Number($('litres').value)*Number($('price').value||0)).toLocaleString('ru-RU'),type:$('fillType').value,date:new Date().toLocaleDateString('ru-RU')});$('litres').value='';$('price').value='';save()};
+$('addRepair').onclick=()=>{if(!$('repairText').value.trim()){alert('Напиши, что было сделано');return}data.repairs.unshift({text:$('repairText').value.trim(),cost:$('repairCost').value,mileage:$('repairMileage').value,date:new Date().toLocaleDateString('ru-RU')});$('repairText').value='';$('repairCost').value='';$('repairMileage').value='';save()};
+$('addPart').onclick=()=>{if(!$('partName').value.trim()){alert('Укажи название детали');return}data.parts.unshift({name:$('partName').value.trim(),code:$('partCode').value,note:$('partNote').value});$('partName').value='';$('partCode').value='';$('partNote').value='';save()};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
